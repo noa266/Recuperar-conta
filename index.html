@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel Conta PRO</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    color: #00ffcc;
+    font-size: 35px;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+button {
+    padding: 15px;
+    background: #00ffcc;
+    border: none;
+    color: black;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #111;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>PAINEL DE DADOS PRO</h1>
+
+    <input type="text" id="emailInput" placeholder="Digite o email">
+
+    <br>
+    <button onclick="buscar()">BUSCAR DADOS</button>
+
+    <div class="box">
+        <p><b>ID:</b> <span id="id">---</span></p>
+        <p><b>Email:</b> <span id="email">---</span></p>
+        <p><b>Senha:</b> <span id="senha">---</span></p>
+        <p><b>Nível:</b> <span id="nivel">---</span></p>
+        <p><b>Diamantes:</b> <span id="diamantes">---</span></p>
+    </div>
+</div>
+
+<script>
+function gerarNumero(max) {
+    return Math.floor(Math.random() * max);
+}
+
+function gerarSenha() {
+    let chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let senha = "";
+    for (let i = 0; i < 10; i++) {
+        senha += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return senha;
+}
+
+function buscar() {
+    let email = document.getElementById("emailInput").value;
+
+    if (email === "") {
+        alert("Digite um email!");
+        return;
+    }
+
+    document.getElementById("id").innerText = gerarNumero(999999999);
+    document.getElementById("email").innerText = email;
+    document.getElementById("senha").innerText = gerarSenha();
+    document.getElementById("nivel").innerText = gerarNumero(100);
+    document.getElementById("diamantes").innerText = gerarNumero(5000);
+}
+</script>
+
+</body>
+</html>
